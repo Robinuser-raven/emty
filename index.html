@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Thiết kế Web Hiện Đại | HTML/CSS Tinh Tế</title>
+    <!-- Google Fonts và Font Awesome 6 (miễn phí) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%);
+            color: #0a1a2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container tiện ích */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background: rgba(10, 26, 47, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFFFFF, #b9e0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo i {
+            background: none;
+            -webkit-background-clip: unset;
+            color: #7ac7ff;
+            margin-right: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #f1f5f9;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #7ac7ff;
+            transform: translateY(-2px);
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 5rem 0 4rem 0;
+            text-align: center;
+            background: radial-gradient(circle at 10% 30%, rgba(255,255,255,0.5) 0%, rgba(226, 240, 255, 0.2) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(130deg, #0b2b44, #1e4a76, #0f2c44);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero .highlight {
+            background: linear-gradient(120deg, #2563eb, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 1rem auto;
+            color: #1e293b;
+        }
+
+        .btn-group {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #1e3a5f;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 40, 70, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #0f2c44;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1e3a5f;
+            color: #1e3a5f;
+        }
+
+        .btn-outline:hover {
+            background: #1e3a5f;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7ac7ff);
+            margin: 0.8rem auto 0;
+            border-radius: 4px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(2px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card i {
+            font-size: 2.8rem;
+            color: #2563eb;
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: #334155;
+        }
+
+        /* Gallery / Portfolio */
+        .gallery {
+            background: #ffffffd9;
+            padding: 5rem 0;
+            border-radius: 48px 48px 0 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            background: #f1f5f9;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .gallery-img {
+            background: linear-gradient(145deg, #cbd5e1, #94a3b8);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .gallery-info {
+            padding: 1.2rem;
+        }
+
+        .gallery-info h4 {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Contact form */
+        .contact {
+            padding: 5rem 0;
+            background: linear-gradient(115deg, #eef2ff 0%, #ffffff 100%);
+        }
+
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: white;
+            border-radius: 48px;
+            padding: 2rem;
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.1);
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-detail {
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-detail i {
+            font-size: 1.4rem;
+            color: #2563eb;
+            width: 32px;
+        }
+
+        .contact-form {
+            flex: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 28px;
+            font-family: inherit;
+            transition: 0.2s;
+            background: #fefefe;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+        }
+
+        button[type="submit"] {
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background: #0f2c44;
+            transform: scale(0.98);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1a2f;
+            color: #cbd5e6;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .social-icons a {
+            color: #cbd5e6;
+            margin: 0 12px;
+            font-size: 1.4rem;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: #7ac7ff;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .contact-wrapper {
+                flex-direction: column;
+            }
+        }
+
+        /* Animation nhẹ khi cuộn */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container nav-container">
+        <div class="logo">
+            <i class="fas fa-code"></i> WebCraft
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Trang chủ</a></li>
+            <li><a href="#features">Tính năng</a></li>
+            <li><a href="#gallery">Dự án</a></li>
+            <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- Hero section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Xây dựng <span class="highlight">trải nghiệm số</span> <br> đẳng cấp & sáng tạo</h1>
+            <p>Thiết kế web hiện đại, giao diện tinh tế và tối ưu chuyển đổi. Đưa thương hiệu của bạn lên một tầm cao mới.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Bắt đầu ngay</a>
+                <a href="#features" class="btn btn-outline"><i class="fas fa-caret-right"></i> Khám phá</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Giá trị cốt lõi</h2>
+            <div class="cards">
+                <div class="card fade-up">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Tối ưu tốc độ</h3>
+                    <p>Hiệu suất vượt trội, tải trang nhanh chóng, nâng cao trải nghiệm người dùng và thứ hạng SEO.</p>
+                </div>
+                <div class="card fade-up">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Responsive hoàn hảo</h3>
+                    <p>Giao diện thích ứng mọi thiết bị từ điện thoại, tablet đến màn hình lớn.</p>
+                </div>
+                <div class="card fade-up">
+                    <i class="fas fa-palette"></i>
+                    <h3>Thiết kế hiện đại</h3>
+                    <p>Xu hướng mới nhất, màu sắc hài hòa, tạo ấn tượng mạnh mẽ với khách hàng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Portfolio -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Dự án tiêu biểu</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-up">
+                    <div class="gallery-img"><i class="fas fa-laptop-code" style="font-size: 4rem;"></i></div>
+                    <div class="gallery-info">
+                        <h4>Nền tảng thương mại</h4>
+                        <p>UX/UX tối ưu, tỉ lệ chuyển đổi tăng 45%</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-up">
+                    <div class="gallery-img"><i class="fas fa-chart-line" style="font-size: 4rem;"></i></div>
+                    <div class="gallery-info">
+                        <h4>Dashboard phân tích</h4>
+                        <p>Trực quan hóa dữ liệu thông minh</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-up">
+                    <div class="gallery-img"><i class="fas fa-gem" style="font-size: 4rem;"></i></div>
+                    <div class="gallery-info">
+                        <h4>Brand identity</h4>
+                        <p>Website giới thiệu thương hiệu đẳng cấp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact section với form tương tác -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3><i class="fas fa-comment-dots"></i> Kết nối ngay</h3>
+                    <p>Hãy để lại thông tin, chúng tôi sẽ liên hệ trong vòng 24h. Cùng kiến tạo giải pháp web vượt trội.</p>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>TP. Hồ Chí Minh, Việt Nam</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <span>hello@webcraft.vn</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+84 912 345 678</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm" action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Họ và tên *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Địa chỉ email *" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="4" placeholder="Nội dung dự án hoặc câu hỏi của bạn..."></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Gửi yêu cầu</button>
+                        <p id="formFeedback" style="margin-top: 12px; font-size: 0.9rem;"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Github"><i class="fab fa-github"></i></a>
+        </div>
+        <p style="margin-top: 1.2rem;">&copy; 2025 WebCraft. Mọi quyền được bảo lưu. Thiết kế bởi tình yêu & code.</p>
+    </div>
+</footer>
+
+<!-- JavaScript tạo hiệu ứng và xử lý form đơn giản (demo) -->
+<script>
+    (function() {
+        // Hiệu ứng Fade-up khi cuộn: thêm class 'appear' khi phần tử vào viewport
+        const fadeElements = document.querySelectorAll('.fade-up');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target); // chỉ chạy 1 lần
+                }
+            });
+        }, { threshold: 0.2, rootMargin: "0px 0px -20px 0px" });
+        
+        fadeElements.forEach(el => observer.observe(el));
+        
+        // Thủ công thêm appear ngay lập tức nếu đã trong viewport lúc tải: có thể gọi kiểm tra
+        window.addEventListener('load', () => {
+            fadeElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('appear');
+                    observer.unobserve(el);
+                }
+            });
+        });
+        
+        // Xử lý form liên hệ (demo - hiển thị thông báo, không gửi thực tế)
+        const form = document.getElementById('contactForm');
+        const feedback = document.getElementById('formFeedback');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const msgInput = document.getElementById('message');
+            
+            let isValid = true;
+            if (!nameInput.value.trim()) {
+                feedback.innerHTML = '<span style="color:#d9534f;">✖ Vui lòng nhập họ tên.</span>';
+                nameInput.style.borderColor = '#d9534f';
+                isValid = false;
+            } else if (!emailInput.value.trim() || !emailInput.value.includes('@')) {
+                feedback.innerHTML = '<span style="color:#d9534f;">✖ Email không hợp lệ.</span>';
+                emailInput.style.borderColor = '#d9534f';
+                isValid = false;
+            } else {
+                nameInput.style.borderColor = '#cbd5e1';
+                emailInput.style.borderColor = '#cbd5e1';
+                if (isValid) {
+                    // Mô phỏng gửi thành công
+                    feedback.innerHTML = '<span style="color:#2e7d32;">✓ Cảm ơn ' + nameInput.value + '! Chúng tôi sẽ liên hệ sớm nhất.</span>';
+                    form.reset();
+                    // Tự động xóa thông báo sau 4 giây
+                    setTimeout(() => {
+                        feedback.innerHTML = '';
+                    }, 5000);
+                }
+            }
+        });
+        
+        // Thêm hiệu ứng focus cho các input
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.style.borderColor = '#2563eb';
+            });
+            input.addEventListener('blur', () => {
+                if (!input.value.trim() || (input.type === 'email' && !input.value.includes('@'))) {
+                    // không làm gì quá mức
+                } else {
+                    input.style.borderColor = '#cbd5e1';
+                }
+            });
+        });
+    })();
+</script>
+</body>
+</html>
